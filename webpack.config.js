@@ -1,19 +1,33 @@
+const path = require("path");
+
 module.exports = {
-  entry: './src/index.js',
+  entry: "./src/index.js",
   output: {
-    filename: 'bounty.js',
-    path: './lib/',
-    publicPath: '/',
-    libraryTarget: 'umd',
-    library: 'bounty'
+    filename: "bounty.js",
+    path: path.resolve(__dirname, "lib"),
+    publicPath: "/",
+    library: {
+      name: "bounty",
+      type: "umd",
+    },
+    globalObject: "this",
+    clean: false,
+  },
+  devServer: {
+    static: {
+      directory: path.resolve(__dirname, "examples"),
+    },
+    compress: true,
   },
   module: {
-    loaders: [
+    rules: [
       {
         test: /\.js$/,
         exclude: /node_modules/,
-        loader: 'babel'
-      }
-    ]
-  }
+        use: {
+          loader: "babel-loader",
+        },
+      },
+    ],
+  },
 };
